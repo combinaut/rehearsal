@@ -88,8 +88,8 @@ PRs are squash-merged, so the PR title becomes the commit message and must follo
 | --- | --- |
 | `fix:`, `perf:`, `revert:` | patch |
 | `feat:`, `feature:` | minor |
-| A type with `!` in the PR title (e.g. `feat!:` or `fix!:`), or a `BREAKING CHANGE:` footer in the PR body (squash commit body) | major (from 0.x to 1.0.0) |
+| A type with `!` in the PR title (e.g. `feat!:` or `fix!:`), or a `BREAKING CHANGE:` footer in the squash commit message (add it when merging) | major (from 0.x to 1.0.0) |
 | `chore:`, `docs:`, `ci:`, `test:`, `refactor:`, `style:`, `build:` | no release on its own |
-| unrecognized, non-breaking commits | ignored (no release or changelog entry) |
+| other non-breaking types | no release |
 
-If publishing fails, run the CI/CD workflow manually (Actions → Run workflow) with the release tag.
+If publishing fails and the version is missing from GitHub Packages, run the CI/CD workflow from `master` (Actions → Run workflow) with the exact existing release tag.
