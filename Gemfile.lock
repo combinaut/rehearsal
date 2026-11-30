@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    combinaut_rehearsal (0.1.4)
+    combinaut_rehearsal (0.2.0)
       rails (>= 4.2)
 
 GEM
