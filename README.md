@@ -88,7 +88,7 @@ PRs are squash-merged, so the PR title becomes the commit message and must follo
 | --- | --- |
 | `fix:`, `perf:`, `revert:` | patch |
 | `feat:`, `feature:` | minor |
-| A type with `!` in the PR title (e.g. `feat!:` or `fix!:`), or a `BREAKING CHANGE:` footer in the squash commit message (add it when merging) | major (from 0.x to 1.0.0) |
+| A type with `!` (e.g. `feat!:`) or a `BREAKING CHANGE:` footer in the squash commit message. Check the commit title and message in the merge dialog: for a one-commit PR GitHub may use the commit title, not the PR title | major (from 0.x to 1.0.0) |
 | `chore:`, `docs:`, `ci:`, `test:`, `refactor:`, `style:`, `build:` | no release on its own |
 | other non-breaking types | no release |
 
