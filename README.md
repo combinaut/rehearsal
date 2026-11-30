@@ -6,7 +6,15 @@ wrapping both in a single database transaction that is rolled back after the pre
 
 ## Installation
 
-Simply include the gem in your bundle, or `require` it by hand.
+Add the gem to your Gemfile:
+
+```ruby
+source "https://rubygems.pkg.github.com/combinaut" do
+  gem "combinaut_rehearsal"
+end
+```
+
+Installing from GitHub Packages requires a token with `read:packages`.
 
 ## Setup
 
@@ -69,3 +77,19 @@ browser url history so that when the response returns, it shows the url of the p
   window.history.replaceState(null, null, $('meta[property=preview_url]').attr('content'));
 </script>
 ```
+
+## Releasing
+
+Releases are automated by release-please. Merging to `master` opens or updates a release PR. Merging that release PR tags the version and publishes the gem to <https://rubygems.pkg.github.com/combinaut>.
+
+PRs are squash-merged, so the PR title becomes the commit message and must follow Conventional Commits:
+
+| PR title starts with | Release |
+| --- | --- |
+| `fix:`, `perf:`, `revert:` | patch |
+| `feat:`, `feature:` | minor |
+| A type with `!` (e.g. `feat!:`) or a `BREAKING CHANGE:` footer in the squash commit message. Check the commit title and message in the merge dialog: for a one-commit PR GitHub may use the commit title, not the PR title | major (from 0.x to 1.0.0) |
+| `chore:`, `docs:`, `ci:`, `test:`, `refactor:`, `style:`, `build:` | no release on its own |
+| other non-breaking types | no release |
+
+If publishing fails and the version is missing from GitHub Packages, run the CI/CD workflow from `master` (Actions → Run workflow) with the exact existing release tag.
