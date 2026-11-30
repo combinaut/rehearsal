@@ -14,7 +14,7 @@ source "https://rubygems.pkg.github.com/combinaut" do
 end
 ```
 
-Private consumers need a token with `read:packages`.
+Installing from GitHub Packages requires a token with `read:packages`.
 
 ## Setup
 
@@ -86,10 +86,10 @@ PRs are squash-merged, so the PR title becomes the commit message and must follo
 
 | PR title starts with | Release |
 | --- | --- |
-| `fix:` | patch |
-| `feat:` | minor |
-| `feat!:` / `fix!:` or a `BREAKING CHANGE:` footer | major |
+| `fix:`, `perf:`, `revert:` | patch |
+| `feat:`, `feature:` | minor |
+| Any type with `!` (e.g. `feat!:` or `fix!:`) or a `BREAKING CHANGE:` footer | major (from 0.x to 1.0.0) |
 | `chore:`, `docs:`, `ci:`, `test:`, `refactor:` | no release on its own |
-| anything else | ignored (no release or changelog entry) |
+| unrecognized, non-breaking commits | ignored (no release or changelog entry) |
 
 If publishing fails, run the CI/CD workflow manually (Actions → Run workflow) with the release tag.
