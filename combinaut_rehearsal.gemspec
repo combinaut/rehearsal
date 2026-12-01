@@ -15,6 +15,11 @@ Gem::Specification.new do |s|
 
   s.files = Dir["{app}/**/*"] + Dir["{lib}/**/*"] + ["MIT-LICENSE", "README.md"]
 
+  s.metadata = {
+    "allowed_push_host" => "https://rubygems.pkg.github.com/combinaut",
+    "github_repo" => "ssh://github.com/combinaut/rehearsal"
+  }
+
   s.add_dependency "rails", ">= 4.2"
   s.add_development_dependency 'combustion', '~> 1.7'
   s.add_development_dependency 'rspec-rails', '~> 8.1'
